@@ -63,5 +63,8 @@ wp theme install saaslauncher --activate --path=/var/www/html --allow-root
 #Copiamos el archivo .htaccess
 cp ../.htaccess/.htaccess /var/www/html/
 
+# Configuramos la variable $_SERVER['HTTPS'] para que WordPress funcione correctamente con HTTPS
+sed -i "DB_COLLATE/a \$_SERVER['HTTPS'] = 'on';" /var/www/html/wp-config.php
+
 # Asignamos los permisos correctos a los archivos de WordPress
 chown -R www-data:www-data /var/www/html
